@@ -53,7 +53,8 @@ grand total
 
 \*(e) = editable
 
-\_\_\_
+---
+
 
 next page is parties
 
@@ -67,7 +68,8 @@ jack and jill can be the name of 1 party if they are paying as 1
 
 
 
-\_\_\_
+---
+
 
 then next section
 
@@ -79,7 +81,7 @@ parties can be dragged to item price/cost in settings . default to no
 
 
 
-before implementiNG..what are your thoughts and feedback
+before implementing.what are your thoughts and feedback
 
 
 
