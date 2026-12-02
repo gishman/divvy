@@ -1,17 +1,21 @@
 const env = process.env;
 const databaseUrl = env.DATABASE_URL || 'postgres://postgres:postgres@localhost:5432/divvy';
 
-export function databaseSslOptions(url, isProd) {
-  if (isProd) return { rejectUnauthorized: true };
+// Railway's Postgres uses a self-signed certificate, so the connection is encrypted
+// but the certificate chain is not verified by default. Set
+// DATABASE_SSL_REJECT_UNAUTHORIZED=true (with a trusted CA) to enforce verification.
+export function databaseSslOptions(url, isProd, strict = env.DATABASE_SSL_REJECT_UNAUTHORIZED === 'true') {
+  const remote = { rejectUnauthorized: strict };
+  if (isProd) return remote;
 
   try {
     const hostname = new URL(url).hostname;
     if (hostname === 'localhost' || hostname === '127.0.0.1') return undefined;
   } catch {
-    return { rejectUnauthorized: true };
+    return remote;
   }
 
-  return { rejectUnauthorized: true };
+  return remote;
 }
 
 export const config = {
