@@ -7,10 +7,14 @@
   "workspaces": [
     "shared",
     "server",
-    "client"
+    "client",
+    "mobile"
   ],
   "scripts": {
     "dev": "concurrently -k -n server,client -c magenta,cyan \"npm run dev -w server\" \"npm run dev -w client\"",
+    "mobile:start": "npm run start -w mobile",
+    "mobile:android": "npm run android -w mobile",
+    "mobile:doctor": "npx.cmd --yes expo-doctor",
     "db:migrate": "npm run migrate -w server",
     "db:local": "npm run db:local -w server",
     "test": "npm test -w shared && npm test -w server",
