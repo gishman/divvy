@@ -1,8 +1,22 @@
 const env = process.env;
+const databaseUrl = env.DATABASE_URL || 'postgres://postgres:postgres@localhost:5432/divvy';
+
+export function databaseSslOptions(url, isProd) {
+  if (isProd) return { rejectUnauthorized: true };
+
+  try {
+    const hostname = new URL(url).hostname;
+    if (hostname === 'localhost' || hostname === '127.0.0.1') return undefined;
+  } catch {
+    return { rejectUnauthorized: true };
+  }
+
+  return { rejectUnauthorized: true };
+}
 
 export const config = {
-  port: Number(env.PORT || 4000),
-  databaseUrl: env.DATABASE_URL || 'postgres://postgres:postgres@localhost:5432/divvy',
+  port: Number(env.PORT) || 8080,
+  databaseUrl,
   clientOrigins: (env.CLIENT_ORIGIN || 'http://localhost:5173').split(',').map((s) => s.trim()),
   jwtSecret: env.JWT_SECRET || 'dev-only-change-me',
   isProd: env.NODE_ENV === 'production',

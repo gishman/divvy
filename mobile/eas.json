@@ -4,6 +4,9 @@
   },
   "build": {
     "production": {
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://divvyserver-production.up.railway.app"
+      },
       "android": {
         "buildType": "app-bundle"
       }
