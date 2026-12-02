@@ -48,11 +48,14 @@ initRealtime(server, config.clientOrigins);
 try {
   await migrate();
 } catch (err) {
-  console.error(`\n[db] Could not connect/migrate using DATABASE_URL.\n     ${err.message}\n` +
+  let cause = err;
+  while (cause.cause) cause = cause.cause;
+  console.error(`\n[db] Could not connect/migrate using DATABASE_URL.\n` +
+    `     message: ${cause.message}\n     code: ${cause.code}\n     stack: ${cause.stack}\n` +
     '     Check server/.env (see .env.example) and that PostgreSQL is running.\n');
   process.exit(1);
 }
 
-server.listen(config.port, () => {
-  console.log(`[divvy] API + realtime listening on http://localhost:${config.port}`);
+server.listen(config.port, '0.0.0.0', () => {
+  console.log(`[divvy] API + realtime listening on 0.0.0.0:${config.port}`);
 });
