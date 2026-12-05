@@ -13,6 +13,7 @@ coverage/
 !**/.env.example
 
 server/.pgdata/
+.playwright-mcp/
 *.aab
 *.apk
 *.jks
